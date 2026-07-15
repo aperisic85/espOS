@@ -1,0 +1,24 @@
+[package]
+name = "c3os"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Bare-metal HAL — samo za boot runtime, periferije radimo sami preko registara
+esp-hal = { version = "1.0.0", features = ["esp32c3", "unstable"] }
+# CSR pristup (mtvec, mcause, mepc...) kroz sigurne wrapper funkcije
+riscv = "0.16.1"
+# Panic handler koji ispisuje preko UART-a
+esp-backtrace = { version = "0.19.0", features = ["esp32c3", "panic-handler", "println"] }
+esp-println = { version = "0.17.0", features = ["esp32c3"] }
+esp-bootloader-esp-idf = { version = "0.5.0", features = ["esp32c3"] }
+
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+
+[profile.dev]
+# Debug build bez optimizacija zna biti prevelik/prespor za flash
+opt-level = 1

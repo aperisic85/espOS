@@ -1,0 +1,17 @@
+[build]
+target = "riscv32imc-unknown-none-elf"
+
+[target.riscv32imc-unknown-none-elf]
+runner = "espflash flash --monitor"
+rustflags = [
+    # Linker skripte dolaze iz esp-hal builda
+    "-C", "link-arg=-Tlinkall.x",
+    # Zadrži simbole za debug preko probe-rs/GDB
+    "-C", "force-frame-pointers",
+]
+
+[unstable]
+build-std = ["core"]
+
+[env]
+ESP_LOG = "info"
